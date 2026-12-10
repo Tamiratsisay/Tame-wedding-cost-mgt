@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#991b1b" />
+  <title>የታምራት እና የሜሮን የሰርግ ዝግጅት</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Noto Sans Ethiopic', sans-serif;
+      background-color: #fffaf7;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Romantic Marquee Animation */
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marqueeSlow 36s linear infinite;
+    }
+    .marquee-container:hover .marquee-track,
+    .marquee-container:active .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeSlow {
+      0% { transform: translateX(15%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Floating / Moving Hearts inside Marquee */
+    .heart-float {
+      display: inline-block;
+      animation: heartBounce 2.2s ease-in-out infinite;
+    }
+    .heart-float-alt {
+      display: inline-block;
+      animation: heartWave 2.8s ease-in-out infinite;
+    }
+    @keyframes heartBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.22); }
+    }
+    @keyframes heartWave {
+      0%, 100% { transform: translateY(3px) rotate(-8deg) scale(1); }
+      50% { transform: translateY(-4px) rotate(8deg) scale(1.2); }
+    }
+
+    /* Couple Names: Rise, Grow, Bold, Color Cycle, Return */
+    .couple-name-anim {
+      display: inline-block;
+      font-weight: 800;
+      animation: nameRiseBoldColor 4.5s ease-in-out infinite;
+    }
+    .couple-name-anim-delay {
+      display: inline-block;
+      font-weight: 800;
+      animation: nameRiseBoldColor 4.5s ease-in-out 2.25s infinite;
+    }
+    @keyframes nameRiseBoldColor {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        font-weight: 800;
+        color: #fde047;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      }
+      50% {
+        transform: translateY(-7px) scale(1.16);
+        font-weight: 900;
+        color: #ffffff;
+        text-shadow: 0 0 14px rgba(255, 223, 128, 0.95), 0 4px 10px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    .pulse-red {
+      animation: pulseRed 1.5s infinite;
+    }
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-32 text-slate-800">
+
+  <!-- Romantic Marquee Verse Bar with Moving Hearts -->
+  <div class="marquee-container bg-gradient-to-r from-rose-950 via-red-900 to-amber-900 text-amber-100 border-b border-amber-400/40 py-2.5 overflow-hidden shadow-inner">
+    <div class="marquee-track text-sm sm:text-base font-bold tracking-wide">
+      <span class="mx-2 heart-float text-rose-400 text-lg">❤️</span>
+      <span class="mx-1 heart-float-alt text-amber-300 text-base">💖</span>
+      <span class="text-amber-200 font-extrabold">«ሚስትን ያገኘ በረከትን አገኘ፥ ከእግዚአብሔርም ሞገስን ተቀበለ። — ምሳሌ 18፥22»</span>
+      <span class="mx-2 heart-float text-red-400 text-lg">💕</span>
+      <span class="mx-1 heart-float-alt text-yellow-300 text-base">💗</span>
+      <span class="mx-6 text-rose-200/90 font-semibold">✨ የፍቅርና የበረከት ቃል ኪዳን ✨</span>
+      <span class="mx-2 heart-float text-rose-400 text-lg">❤️</span>
+      <span class="mx-1 heart-float-alt text-amber-300 text-base">💖</span>
+      <span class="text-amber-200 font-extrabold">«ሚስትን ያገኘ በረከትን አገኘ፥ ከእግዚአብሔርም ሞገስን ተቀበለ። — ምሳሌ 18፥22»</span>
+      <span class="mx-2 heart-float text-red-400 text-lg">💝</span>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-red-800 via-rose-700 to-amber-700 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug">
+            <span class="text-rose-200">የ</span><span class="couple-name-anim">ታምራት</span>
+            <span class="text-amber-200 font-bold mx-0.5">እና</span>
+            <span class="text-rose-200">የ</span><span class="couple-name-anim-delay">ሜሮን</span>
+            <span class="text-white font-extrabold"> የ</span><span class="text-amber-300 font-extrabold">ሰርግ</span>
+            <span class="text-rose-100 font-bold"> ዝግጅት</span>
+          </h1>
+          <p class="text-xs text-red-100 mt-0.5">የወጪ፣ የቅደም ተከተል እና የአላርም መቆጣጠሪያ</p>
+        </div>
+        <button onclick="testAlarmSound()" class="bg-white/15 hover:bg-white/25 active:scale-95 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-amber-300/40 flex items-center gap-1 transition shrink-0">
+          <span>🔔</span> አላርም ሞክር
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3 bg-black/25 rounded-full h-2.5 overflow-hidden">
+        <div id="progressBar" class="bg-amber-400 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="flex justify-between text-[11px] text-amber-100 mt-1 font-medium">
+        <span id="progressText">0 / 0 ተገዝቷል</span>
+        <span id="quickTotalText">ጠቅላላ: 0 ብር</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Warning Top Banner & Button for Overdue / Unbought Items -->
+  <div class="max-w-xl mx-auto px-3 pt-3">
+    <button id="warningTopBtn" onclick="openOverdueModal()" class="w-full rounded-xl p-3 flex items-center justify-between transition shadow-sm border bg-amber-50 border-amber-300 text-amber-900">
+      <div class="flex items-center gap-2.5 text-left">
+        <span id="warningIcon" class="text-xl">⚠️</span>
+        <div>
+          <div class="font-bold text-sm" id="warningTitle">ያልተገዙ / ጊዜያቸው የደረሰ ዕቃዎች</div>
+          <div class="text-xs opacity-85" id="warningSub">ቀነ-ገደብ ያለፈባቸውን እና ያልተገዙትን ለማየት ይጫኑ</div>
+        </div>
+      </div>
+      <span id="overdueBadge" class="bg-red-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full">0</span>
+    </button>
+  </div>
+
+  <!-- Category Buttons (5 Main Sections) -->
+  <nav class="max-w-xl mx-auto px-3 pt-3">
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs">
+      <!-- Rendered by JS -->
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="max-w-xl mx-auto px-3 pt-3 space-y-4">
+
+    <!-- Section Title & Add Custom Item -->
+    <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+      <div>
+        <h2 id="activeCategoryTitle" class="font-extrabold text-base text-slate-800">ሁሉም (All)</h2>
+        <p id="activeCategorySub" class="text-xs text-slate-500">የቀሩት በቅደም ተከተል (1ኛ፣ 2ኛ...) ተቀምጠዋል</p>
+      </div>
+      <button onclick="openAddModal()" class="bg-red-700 hover:bg-red-800 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm active:scale-95 transition">
+        + አዲስ ዕቃ
+      </button>
+    </div>
+
+    <!-- Remaining (Unbought) Items List -->
+    <section>
+      <div class="flex items-center justify-between mb-2 px-1">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-red-700">ያልተገዙ (በቅደም ተከተል)</h3>
+        <span id="remainingCountBadge" class="text-xs font-bold bg-red-100 text-red-800 px-2 py-0.5 rounded-full">0 ቀርቷል</span>
+      </div>
+      <div id="unboughtList" class="space-y-2.5">
+        <!-- Unbought cards rendered here -->
+      </div>
+    </section>
+
+    <!-- Completed (Bought) Items List -->
+    <section class="pt-2">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700">✓ የተገዙ / የተጠናቀቁ</h3>
+        <span id="boughtCountBadge" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">0 ተገዝቷል</span>
+      </div>
+      <div id="boughtList" class="space-y-2">
+        <!-- Bought cards rendered here -->
+      </div>
+    </section>
+
+    <!-- Google Price Search Box at Bottom of Content -->
+    <section class="bg-white border border-amber-200 rounded-2xl p-3.5 shadow-sm space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold text-slate-800">🌐 የዕቃ ዋጋ ኦንላይን ጠይቅ (Google Search)</span>
+        <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">ቀጥታ ሊንክ</span>
+      </div>
+      <p class="text-[11px] text-slate-500">ማንኛውንም ዕቃ ስም ጽፈህ ዋጋውን በ Google ላይ በቀጥታ መፈለግ ትችላለህ፦</p>
+      <div class="flex gap-2">
+        <input id="onlinePriceQuery" type="text" placeholder="ለምሳሌ፡ የሰርግ ቀለበት ወይም ሸሚዝ ዋጋ..."
+          class="flex-1 bg-slate-50 border border-slate-300 focus:border-red-600 rounded-xl px-3 py-2 text-xs font-semibold outline-none" />
+        <button onclick="searchCustomOnlinePrice()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs whitespace-nowrap active:scale-95 transition">
+          🔍 ፈልግ
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Action Bar with Total Cost Button -->
+  <div class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-30">
+    <div class="max-w-xl mx-auto px-3 py-2.5 flex items-center gap-2">
+      <button onclick="openTotalCostModal()" class="flex-1 bg-gradient-to-r from-red-700 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-extrabold py-3 px-4 rounded-xl shadow-md active:scale-98 transition flex items-center justify-center gap-2 text-sm">
+        <span>💰</span> ቶታል ኮስት (Total Cost) አሳይ
+      </button>
+      <button onclick="copyRemainingList()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-3.5 rounded-xl shadow-sm active:scale-95 transition text-xs">
+        📋 ኮፒ
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Total Cost Breakdown -->
+  <div id="totalCostModal" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-2xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base text-amber-400">💰 የሰርግ ጠቅላላ ወጪ (Total Cost)</h3>
+          <p class="text-xs text-slate-300">የታምራት እና የሜሮን የሰርግ ዝግጅት ሂሳብ</p>
+        </div>
+        <button onclick="closeModal('totalCostModal')" class="text-slate-300 hover:text-white text-2xl leading-none px-2">&times;</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-4" id="totalCostContent"></div>
+      <div class="p-3 bg-slate-100 border-t flex gap-2">
+        <button onclick="copyFullCostReport()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm">
+          📋 ሙሉ ሂሳቡን ኮፒ አድርግ
+        </button>
+        <button onclick="closeModal('totalCostModal')" class="bg-slate-300 text-slate-800 font-bold py-2.5 px-4 rounded-xl text-sm">
+          ዝጋ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Overdue / Unbought Warning Modal -->
+  <div id="overdueModal" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-xl rounded-t-2xl sm:rounded-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-red-700 text-white px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">⚠️ ማስጠንቀቂያ፦ ያልተገዙ ዕቃዎች</h3>
+          <p class="text-xs text-red-100">ቀነ-ገደባቸው የደረሰ እና ገና ያልተገዙ ዝርዝሮች</p>
+        </div>
+        <button onclick="closeModal('overdueModal')" class="text-white text-2xl leading-none px-2">&times;</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3" id="overdueModalContent"></div>
+      <div class="p-3 bg-slate-100 border-t">
+        <button onclick="closeModal('overdueModal')" class="w-full bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+          እሺ፣ ገብቶኛል
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Active Ringing Alarm Popup -->
+  <div id="alarmPopup" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 text-center border-4 border-red-600 shadow-2xl pulse-red">
+      <div class="text-5xl mb-2">⏰🔔</div>
+      <h3 class="text-lg font-extrabold text-red-700">የግዢ ሰዓት ደርሷል!</h3>
+      <p class="text-xs text-slate-500 mt-1">ይህ ዕቃ እስካሁን ራይት አልተደረገም (አልተገዛም)፦</p>
+      <div id="alarmItemName" class="my-3 p-3 bg-red-50 border border-red-200 rounded-xl font-extrabold text-base text-slate-900"></div>
+      <div class="flex gap-2 mt-4">
+        <button onclick="markAlarmItemBought()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm">
+          ✓ አሁን ተገዝቷል
+        </button>
+        <button onclick="dismissAlarm()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 rounded-xl text-sm">
+          አላርም አቁም
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Add New Item -->
+  <div id="addModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 shadow-xl space-y-3">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-extrabold text-base">አዲስ ዕቃ መጨመሪያ</h3>
+        <button onclick="closeModal('addModal')" class="text-xl text-slate-400">&times;</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">ምድብ ይምረጡ</label>
+        <select id="newItemCat" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-white">
+          <option value="serg">1. የሰርግ ልብስ</option>
+          <option value="xilosh">2. ጥሎሽ (Xilosh)</option>
+          <option value="werk">3. ወርቅ</option>
+          <option value="cosmetics">4. ኮስሞቲክስ</option>
+          <option value="wust">5. የውስጥ ልብስና ካልሲ</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">ንዑስ ምድብ (አማራጭ)</label>
+        <input id="newItemSub" type="text" placeholder="ለምሳሌ፡ ለቤተሰብ ወይም የጌጥ ልብስ" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">የዕቃው ስም</label>
+        <input id="newItemName" type="text" placeholder="ለምሳሌ፡ ቀበቶ" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">ዋጋ (ብር)</label>
+          <input id="newItemPrice" type="number" placeholder="0" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">እስከ መቼ ይገዛ?</label>
+          <input id="newItemDeadline" type="datetime-local" class="w-full border border-slate-300 rounded-lg p-2 text-xs" />
+        </div>
+      </div>
+      <button onclick="saveNewItem()" class="w-full bg-red-700 text-white font-bold py-2.5 rounded-xl text-sm mt-2">
+        ዝርዝር ውስጥ አስገባ
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 hidden"></div>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: 'ሁሉም (All)' },
+      { id: 'serg', label: '1. የሰርግ ልብስ' },
+      { id: 'xilosh', label: '2. ጥሎሽ' },
+      { id: 'werk', label: '3. ወርቅ' },
+      { id: 'cosmetics', label: '4. ኮስሞቲክስ' },
+      { id: 'wust', label: '5. የውስጥ ልብስና ካልሲ' }
+    ];
+
+    const INITIAL_ITEMS = [
+      { id: 1, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የቁርባን ቀን ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 2, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የቁርባን ቀን ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 3, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የመልስ ቀን ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 4, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የመልስ ቀን ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+
+      { id: 5, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእናት ልብስ (1ኛ)', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 6, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእናት ልብስ (2ኛ)', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 7, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእህት ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 8, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የአያት ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+
+      { id: 9, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የእራት ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 10, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የእራት ልብስ ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 11, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ጃኬት', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 12, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ሸሚዝ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 13, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ቲሸርት', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 14, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ጉርድ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 15, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የዝነጣ ልብስ ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 16, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የሌሊት ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 17, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የሌሊት ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 18, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የፀሐይ ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 19, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የፀሐይ ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 20, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የብርድ ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 21, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የብርድ ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+
+      { id: 22, cat: 'werk', sub: 'ወርቅ', name: 'የጣት ወርቅ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 23, cat: 'werk', sub: 'ወርቅ', name: 'የጆሮ ወርቅ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 24, cat: 'werk', sub: 'ወርቅ', name: 'የአንገት ወርቅ', price: '', deadline: '', bought: false, alarmTriggered: false },
+
+      { id: 25, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፊት ቅባት', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 26, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፀጉር ሎሽን', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 27, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፀጉር ቅባት', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 28, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ሳሙና', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 29, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ሽቶ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 30, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ማበጠሪያ', price: '', deadline: '', bought: false, alarmTriggered: false },
+
+      { id: 31, cat: 'wust', sub: 'የውስጥ ልብስና ካልሲ', name: 'የውስጥ ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 32, cat: 'wust', sub: 'የውስጥ ልብስና ካልሲ', name: 'ካልሲ', price: '', deadline: '', bought: false, alarmTriggered: false }
+    ];
+
+    const STORAGE_KEY = 'tamirat_meron_wedding_tracker_v1';
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || INITIAL_ITEMS;
+    let activeCat = 'all';
+    let activeAlarmItemId = null;
+    let alarmInterval = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      updateStatsAndWarning();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function getGooglePriceUrl(itemName) {
+      const q = encodeURIComponent(`${itemName} ዋጋ price Ethiopia`);
+      return `https://www.google.com/search?q=${q}`;
+    }
+
+    function searchCustomOnlinePrice() {
+      const input = document.getElementById('onlinePriceQuery');
+      const query = input.value.trim();
+      if (!query) {
+        showToast('እባክህ የዕቃውን ስም ጻፍ');
+        return;
+      }
+      window.open(getGooglePriceUrl(query), '_blank', 'noopener,noreferrer');
+    }
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(660, ctx.currentTime + 0.15);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.3);
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    }
+
+    function testAlarmSound() {
+      playBeep();
+      showToast('🔔 የአላርም ድምፅ እየሰራ ነው!');
+    }
+
+    function checkDeadlines() {
+      const now = new Date();
+      for (let item of items) {
+        if (!item.bought && item.deadline && !item.alarmTriggered) {
+          const d = new Date(item.deadline);
+          if (now >= d) {
+            item.alarmTriggered = true;
+            saveState();
+            triggerAlarmPopup(item);
+            break;
+          }
+        }
+      }
+      updateStatsAndWarning();
+    }
+
+    function triggerAlarmPopup(item) {
+      activeAlarmItemId = item.id;
+      document.getElementById('alarmItemName').textContent = item.name;
+      const popup = document.getElementById('alarmPopup');
+      popup.classList.remove('hidden');
+      popup.classList.add('flex');
+      playBeep();
+      if (alarmInterval) clearInterval(alarmInterval);
+      alarmInterval = setInterval(playBeep, 1500);
+    }
+
+    function dismissAlarm() {
+      if (alarmInterval) clearInterval(alarmInterval);
+      const popup = document.getElementById('alarmPopup');
+      popup.classList.add('hidden');
+      popup.classList.remove('flex');
+      activeAlarmItemId = null;
+    }
+
+    function markAlarmItemBought() {
+      if (activeAlarmItemId !== null) {
+        toggleBought(activeAlarmItemId);
+      }
+      dismissAlarm();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(c => {
+        const isActive = activeCat === c.id;
+        return `
+          <button onclick="selectCategory('${c.id}')"
+            class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-extrabold transition shadow-sm border ${
+              isActive
+                ? 'bg-red-700 text-white border-red-700'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }">
+            ${c.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      activeCat = catId;
+      const catObj = CATEGORIES.find(c => c.id === catId);
+      document.getElementById('activeCategoryTitle').textContent = catObj ? catObj.label : 'ሁሉም';
+      renderTabs();
+      renderLists();
+    }
+
+    function toggleBought(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.bought = !item.bought;
+      saveState();
+      renderLists();
+      showToast(item.bought ? `✓ "${item.name}" ተገዝቷል ተብሏል` : `↩ "${item.name}" ወደ ያልተገዙ ተመልሷል`);
+    }
+
+    function updatePrice(id, val) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.price = val;
+      saveState();
+    }
+
+    function updateDeadline(id, val) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.deadline = val;
+      item.alarmTriggered = false;
+      saveState();
+      renderLists();
+      showToast('⏰ የግዢ ቀነ-ገደብ ተመዝግቧል');
+    }
+
+    function moveItem(id, direction) {
+      const filteredUnbought = items.filter(i => !i.bought && (activeCat === 'all' || i.cat === activeCat));
+      const pos = filteredUnbought.findIndex(i => i.id === id);
+      if (pos === -1) return;
+      const targetPos = pos + direction;
+      if (targetPos < 0 || targetPos >= filteredUnbought.length) return;
+
+      const itemA = filteredUnbought[pos];
+      const itemB = filteredUnbought[targetPos];
+      const idxA = items.findIndex(i => i.id === itemA.id);
+      const idxB = items.findIndex(i => i.id === itemB.id);
+
+      [items[idxA], items[idxB]] = [items[idxB], items[idxA]];
+      saveState();
+      renderLists();
+    }
+
+    function isOverdue(item) {
+      if (item.bought || !item.deadline) return false;
+      return new Date() >= new Date(item.deadline);
+    }
+
+    function formatDeadlineLabel(dtStr) {
+      if (!dtStr) return '';
+      const d = new Date(dtStr);
+      return d.toLocaleString('en-GB', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderLists() {
+      const filtered = activeCat === 'all' ? items : items.filter(i => i.cat === activeCat);
+      const unbought = filtered.filter(i => !i.bought);
+      const bought = filtered.filter(i => i.bought);
+
+      document.getElementById('remainingCountBadge').textContent = `${unbought.length} ቀርቷል`;
+      document.getElementById('boughtCountBadge').textContent = `${bought.length} ተገዝቷል`;
+
+      const unboughtContainer = document.getElementById('unboughtList');
+      if (unbought.length === 0) {
+        unboughtContainer.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-center text-emerald-800 text-sm font-bold">
+            🎉 በዚህ ምድብ ውስጥ ያሉ ሁሉም ዕቃዎች ተገዝተው ተጠናቀዋል!
+          </div>`;
+      } else {
+        unboughtContainer.innerHTML = unbought.map((item, idx) => {
+          const overdue = isOverdue(item);
+          return `
+            <div class="bg-white rounded-xl p-3 border ${overdue ? 'border-red-500 bg-red-50/40' : 'border-slate-200'} shadow-sm transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <button onclick="toggleBought(${item.id})" title="ራይት አድርግ"
+                    class="mt-0.5 w-7 h-7 rounded-lg border-2 ${overdue ? 'border-red-600' : 'border-slate-300'} hover:border-emerald-600 flex items-center justify-center text-transparent hover:text-emerald-600 transition shrink-0">
+                    ✓
+                  </button>
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="bg-red-700 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">${idx + 1}ኛ</span>
+                      <span class="font-extrabold text-sm text-slate-900">${item.name}</span>
+                      ${overdue ? '<span class="bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">⚠️ ጊዜው አልፏል</span>' : ''}
+                    </div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                      <span class="text-[11px] text-slate-500">${item.sub}</span>
+                      <a href="${getGooglePriceUrl(item.name)}" target="_blank" rel="noopener noreferrer"
+                        class="text-[10px] font-bold text-blue-600 hover:text-blue-800 underline">
+                        🔍 ዋጋ ኦንላይን ጠይቅ
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="moveItem(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">▲</button>
+                  <button onclick="moveItem(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">▼</button>
+                </div>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ዋጋ (በብር)</label>
+                  <input type="number" inputmode="numeric" value="${item.price}" placeholder="0 ብር"
+                    oninput="updatePrice(${item.id}, this.value)"
+                    class="w-full bg-slate-50 border border-slate-200 focus:border-red-600 focus:bg-white rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold ${overdue ? 'text-red-600' : 'text-slate-500'} mb-0.5">⏰ እስከ መቼ ይገዛ?</label>
+                  <input type="datetime-local" value="${item.deadline}"
+                    onchange="updateDeadline(${item.id}, this.value)"
+                    class="w-full bg-slate-50 border ${overdue ? 'border-red-400 text-red-700' : 'border-slate-200 text-slate-700'} rounded-lg px-1.5 py-1.5 text-[11px] font-medium outline-none" />
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const boughtContainer = document.getElementById('boughtList');
+      if (bought.length === 0) {
+        boughtContainer.innerHTML = `<p class="text-xs text-slate-400 px-1">ገና የተገዛ ዕቃ የለም።</p>`;
+      } else {
+        boughtContainer.innerHTML = bought.map(item => `
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <button onclick="toggleBought(${item.id})"
+                class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">
+                ✓
+              </button>
+              <div>
+                <div class="font-bold text-sm text-slate-600 line-through">${item.name}</div>
+                <div class="text-[11px] text-emerald-700 font-semibold">
+                  ${item.price ? Number(item.price).toLocaleString() + ' ብር' : 'ዋጋ አልተሞላም'}
+                </div>
+              </div>
+            </div>
+            <input type="number" inputmode="numeric" value="${item.price}" placeholder="ብር"
+              oninput="updatePrice(${item.id}, this.value)"
+              class="w-24 bg-white border border-emerald-200 rounded-lg px-2 py-1 text-xs font-bold text-right" />
+          </div>
+        `).join('');
+      }
+
+      updateStatsAndWarning();
+    }
+
+    function updateStatsAndWarning() {
+      const totalCount = items.length;
+      const boughtCount = items.filter(i => i.bought).length;
+      const pct = totalCount ? Math.round((boughtCount / totalCount) * 100) : 0;
+
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${boughtCount} / ${totalCount} ተገዝቷል (${pct}%)`;
+
+      const grandTotal = items.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+      document.getElementById('quickTotalText').textContent = `ጠቅላላ: ${grandTotal.toLocaleString()} ብር`;
+
+      const overdueItems = items.filter(i => isOverdue(i));
+      const badge = document.getElementById('overdueBadge');
+      const btn = document.getElementById('warningTopBtn');
+      const title = document.getElementById('warningTitle');
+
+      badge.textContent = overdueItems.length;
+      if (overdueItems.length > 0) {
+        btn.className = 'w-full rounded-xl p-3 flex items-center justify-between transition shadow-md border bg-red-600 border-red-700 text-white pulse-red';
+        title.textContent = `⚠️ ማስጠንቀቂያ: ${overdueItems.length} ዕቃዎች ጊዜያቸው አልፎ አልተገዙም!`;
+      } else {
+        btn.className = 'w-full rounded-xl p-3 flex items-center justify-between transition shadow-sm border bg-amber-50 border-amber-300 text-amber-900';
+        title.textContent = 'ያልተገዙ / ጊዜያቸው የደረሰ ዕቃዎች';
+      }
+    }
+
+    function openTotalCostModal() {
+      const grandTotal = items.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+      const boughtTotal = items.filter(i => i.bought).reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+      const remainingTotal = grandTotal - boughtTotal;
+
+      const catSummaryHtml = CATEGORIES.filter(c => c.id !== 'all').map(cat => {
+        const catItems = items.filter(i => i.cat === cat.id);
+        const catSum = catItems.reduce((s, i) => s + (Number(i.price) || 0), 0);
+        const rows = catItems.map(i => `
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100 last:border-0">
+            <span class="${i.bought ? 'text-emerald-700 font-medium' : 'text-slate-700'}">
+              ${i.bought ? '✓' : '•'} ${i.name}
+            </span>
+            <span class="font-bold">${i.price ? Number(i.price).toLocaleString() + ' ብር' : '-'}</span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-3">
+            <div class="flex justify-between items-center font-extrabold text-sm text-red-800 pb-1.5 mb-1.5 border-b border-slate-200">
+              <span>${cat.label}</span>
+              <span>${catSum.toLocaleString()} ብር</span>
+            </div>
+            ${rows}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('totalCostContent').innerHTML = `
+        <div class="bg-gradient-to-r from-red-800 to-amber-700 text-white rounded-2xl p-4 text-center shadow">
+          <div class="text-xs uppercase tracking-wider text-amber-200 font-bold">አጠቃላይ ቶታል ኮስት (Grand Total)</div>
+          <div class="text-3xl font-extrabold mt-1">${grandTotal.toLocaleString()} ብር</div>
+          <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/20 text-xs">
+            <div>
+              <span class="text-emerald-200 block">የተከፈለ (የተገዛ)</span>
+              <span class="font-extrabold text-sm">${boughtTotal.toLocaleString()} ብር</span>
+            </div>
+            <div>
+              <span class="text-amber-200 block">የቀረ ወጪ</span>
+              <span class="font-extrabold text-sm">${remainingTotal.toLocaleString()} ብር</span>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2.5">${catSummaryHtml}</div>
+      `;
+
+      const m = document.getElementById('totalCostModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openOverdueModal() {
+      const overdueItems = items.filter(i => isOverdue(i));
+      const allUnbought = items.filter(i => !i.bought);
+
+      let html = '';
+      if (overdueItems.length > 0) {
+        html += `<div class="text-xs font-extrabold text-red-700 uppercase">🚨 ቀነ-ገደባቸው ያለፈባቸው (${overdueItems.length})</div>`;
+        html += overdueItems.map(i => `
+          <div class="bg-red-50 border border-red-300 rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <div class="font-extrabold text-sm text-red-900">${i.name}</div>
+              <div class="text-xs text-red-700">ቀነ-ገደብ: ${formatDeadlineLabel(i.deadline)}</div>
+            </div>
+            <button onclick="toggleBought(${i.id}); openOverdueModal();" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+              ✓ ገዝቻለሁ
+            </button>
+          </div>
+        `).join('');
+      } else {
+        html += `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs font-bold text-emerald-800">
+          ✓ ቀነ-ገደብ ያለፈበት ዕቃ የለም።
+        </div>`;
+      }
+
+      html += `<div class="text-xs font-extrabold text-slate-600 uppercase pt-2">ገና ያልተገዙ ሁሉም ዕቃዎች (${allUnbought.length})</div>`;
+      html += allUnbought.map((i, idx) => `
+        <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex justify-between items-center text-xs">
+          <span class="font-bold">${idx + 1}ኛ. ${i.name}</span>
+          <span class="text-slate-500">${i.deadline ? formatDeadlineLabel(i.deadline) : 'ቀን አልተሞላም'}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('overdueModalContent').innerHTML = html;
+      const m = document.getElementById('overdueModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openAddModal() {
+      const m = document.getElementById('addModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveNewItem() {
+      const cat = document.getElementById('newItemCat').value;
+      const sub = document.getElementById('newItemSub').value.trim() || 'ተጨማሪ ዕቃ';
+      const name = document.getElementById('newItemName').value.trim();
+      const price = document.getElementById('newItemPrice').value;
+      const deadline = document.getElementById('newItemDeadline').value;
+
+      if (!name) {
+        showToast('እባክህ የዕቃውን ስም ጻፍ');
+        return;
+      }
+
+      items.push({
+        id: Date.now(),
+        cat,
+        sub,
+        name,
+        price,
+        deadline,
+        bought: false,
+        alarmTriggered: false
+      });
+
+      document.getElementById('newItemName').value = '';
+      document.getElementById('newItemPrice').value = '';
+      document.getElementById('newItemDeadline').value = '';
+      saveState();
+      renderLists();
+      closeModal('addModal');
+      showToast(`✓ "${name}" ተጨምሯል`);
+    }
+
+    function copyRemainingList() {
+      const unbought = items.filter(i => !i.bought);
+      if (unbought.length === 0) {
+        showToast('ሁሉም ዕቃዎች ተገዝተዋል!');
+        return;
+      }
+      const lines = ['📋 ያልተገዙ የታምራት እና የሜሮን የሰርግ ዕቃዎች:', ''];
+      unbought.forEach((item, idx) => {
+        const p = item.price ? ` - ${Number(item.price).toLocaleString()} ብር` : '';
+        lines.push(`${idx + 1}ኛ. ${item.name}${p}`);
+      });
+      navigator.clipboard.writeText(lines.join('\n'));
+      showToast('📋 የቀሩት ዝርዝር ኮፒ ተደርጓል!');
+    }
+
+    function copyFullCostReport() {
+      const grandTotal = items.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+      const lines = ['💰 የታምራት እና የሜሮን የሰርግ ጠቅላላ ወጪ (Total Cost)', '========================'];
+      items.forEach((item, idx) => {
+        const status = item.bought ? '[✓]' : '[ ]';
+        const p = item.price ? `${Number(item.price).toLocaleString()} ብር` : '0 ብር';
+        lines.push(`${idx + 1}. ${status} ${item.name}: ${p}`);
+      });
+      lines.push('========================');
+      lines.push(`ጠቅላላ ድምር (Total Cost): ${grandTotal.toLocaleString()} ብር`);
+      navigator.clipboard.writeText(lines.join('\n'));
+      showToast('📋 ሙሉ ሂሳቡ ኮፒ ተደርጓል!');
+    }
+
+    renderTabs();
+    renderLists();
+    setInterval(checkDeadlines, 5000);
+  </script>
+</body>
+</html>
