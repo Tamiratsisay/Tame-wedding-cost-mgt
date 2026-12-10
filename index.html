@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#991b1b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ታምራት & ሜሮን" />
   <title>የታምራት እና የሜሮን የሰርግ ዝግጅት</title>
+  <link id="pwaManifest" rel="manifest" />
+  <link id="appleIcon" rel="apple-touch-icon" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800;900&display=swap');
@@ -119,17 +125,23 @@
           </h1>
           <p class="text-xs text-red-100 mt-0.5">የወጪ፣ የቅደም ተከተል እና የአላርም መቆጣጠሪያ</p>
         </div>
-        <button onclick="testAlarmSound()" class="bg-white/15 hover:bg-white/25 active:scale-95 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-amber-300/40 flex items-center gap-1 transition shrink-0">
-          <span>🔔</span> አላርም ሞክር
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="installAppBtn" onclick="triggerPwaInstall()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 active:scale-95 text-xs font-extrabold px-2.5 py-1.5 rounded-lg shadow transition">
+            📲 Install
+          </button>
+          <button onclick="testAlarmSound()" class="bg-white/15 hover:bg-white/25 active:scale-95 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-amber-300/40 flex items-center gap-1 transition">
+            <span>🔔</span> አላርም
+          </button>
+        </div>
       </div>
 
       <!-- Progress Bar -->
       <div class="mt-3 bg-black/25 rounded-full h-2.5 overflow-hidden">
         <div id="progressBar" class="bg-amber-400 h-full transition-all duration-300" style="width: 0%"></div>
       </div>
-      <div class="flex justify-between text-[11px] text-amber-100 mt-1 font-medium">
+      <div class="flex justify-between text-[11px] text-amber-100 mt-1 font-medium flex-wrap gap-1">
         <span id="progressText">0 / 0 ተገዝቷል</span>
+        <span id="orderedSummaryText">የታዘዘ: 0 | ያልተገዛ: 0</span>
         <span id="quickTotalText">ጠቅላላ: 0 ብር</span>
       </div>
     </div>
@@ -157,39 +169,44 @@
   </nav>
 
   <!-- Main Content Area -->
-  <main class="max-w-xl mx-auto px-3 pt-3 space-y-4">
+  <main class="max-w-xl mx-auto px-3 pt-3 space-y-5">
 
     <!-- Section Title & Add Custom Item -->
     <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 shadow-sm">
       <div>
         <h2 id="activeCategoryTitle" class="font-extrabold text-base text-slate-800">ሁሉም (All)</h2>
-        <p id="activeCategorySub" class="text-xs text-slate-500">የቀሩት በቅደም ተከተል (1ኛ፣ 2ኛ...) ተቀምጠዋል</p>
+        <p id="activeCategorySub" class="text-xs text-slate-500">ቅደም ተከተል፦ የታዘዘ → ያልተገዛ → የተገዛ</p>
       </div>
       <button onclick="openAddModal()" class="bg-red-700 hover:bg-red-800 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm active:scale-95 transition">
         + አዲስ ዕቃ
       </button>
     </div>
 
-    <!-- Remaining (Unbought) Items List -->
+    <!-- 1. ORDERED (የታዘዘ) Items List -->
     <section>
       <div class="flex items-center justify-between mb-2 px-1">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-red-700">ያልተገዙ (በቅደም ተከተል)</h3>
-        <span id="remainingCountBadge" class="text-xs font-bold bg-red-100 text-red-800 px-2 py-0.5 rounded-full">0 ቀርቷል</span>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-800">🧵 የታዘዘ (በትዕዛዝ ላይ ያለ)</h3>
+        <span id="orderedCountBadge" class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">0 ታዟል</span>
       </div>
-      <div id="unboughtList" class="space-y-2.5">
-        <!-- Unbought cards rendered here -->
-      </div>
+      <div id="orderedList" class="space-y-2.5"></div>
     </section>
 
-    <!-- Completed (Bought) Items List -->
-    <section class="pt-2">
+    <!-- 2. UNBOUGHT (ያልተገዛ) Items List -->
+    <section>
       <div class="flex items-center justify-between mb-2 px-1">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700">✓ የተገዙ / የተጠናቀቁ</h3>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-red-700">⏳ ያልተገዛ (በቅደም ተከተል)</h3>
+        <span id="unboughtCountBadge" class="text-xs font-bold bg-red-100 text-red-800 px-2 py-0.5 rounded-full">0 ቀርቷል</span>
+      </div>
+      <div id="unboughtList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- 3. BOUGHT (የተገዛ) Items List -->
+    <section class="pt-1">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">✓ የተገዛ / የተጠናቀቀ</h3>
         <span id="boughtCountBadge" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">0 ተገዝቷል</span>
       </div>
-      <div id="boughtList" class="space-y-2">
-        <!-- Bought cards rendered here -->
-      </div>
+      <div id="boughtList" class="space-y-2"></div>
     </section>
 
     <!-- Google Price Search Box at Bottom of Content -->
@@ -268,7 +285,7 @@
     <div class="bg-white w-full max-w-sm rounded-2xl p-5 text-center border-4 border-red-600 shadow-2xl pulse-red">
       <div class="text-5xl mb-2">⏰🔔</div>
       <h3 class="text-lg font-extrabold text-red-700">የግዢ ሰዓት ደርሷል!</h3>
-      <p class="text-xs text-slate-500 mt-1">ይህ ዕቃ እስካሁን ራይት አልተደረገም (አልተገዛም)፦</p>
+      <p class="text-xs text-slate-500 mt-1">ይህ ዕቃ እስካሁን አልተገዛም፦</p>
       <div id="alarmItemName" class="my-3 p-3 bg-red-50 border border-red-200 rounded-xl font-extrabold text-base text-slate-900"></div>
       <div class="flex gap-2 mt-4">
         <button onclick="markAlarmItemBought()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm">
@@ -308,13 +325,21 @@
       </div>
       <div class="grid grid-cols-2 gap-2">
         <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">ሁኔታ</label>
+          <select id="newItemStatus" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm bg-white">
+            <option value="unbought">ያልተገዛ</option>
+            <option value="ordered">የታዘዘ</option>
+            <option value="bought">የተገዛ</option>
+          </select>
+        </div>
+        <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">ዋጋ (ብር)</label>
           <input id="newItemPrice" type="number" placeholder="0" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm" />
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">እስከ መቼ ይገዛ?</label>
-          <input id="newItemDeadline" type="datetime-local" class="w-full border border-slate-300 rounded-lg p-2 text-xs" />
-        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">እስከ መቼ ይገዛ?</label>
+        <input id="newItemDeadline" type="datetime-local" class="w-full border border-slate-300 rounded-lg p-2 text-xs" />
       </div>
       <button onclick="saveNewItem()" class="w-full bg-red-700 text-white font-bold py-2.5 rounded-xl text-sm mt-2">
         ዝርዝር ውስጥ አስገባ
@@ -326,6 +351,110 @@
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 hidden"></div>
 
   <script>
+    /* ============================================================
+       PWA INSTALL ENGINE (Dynamic Icon + Manifest + Service Worker)
+       ============================================================ */
+    (function setupPWA() {
+      // 1. Generate clean PNG icon using Canvas so Chrome accepts PWA install
+      function makePngIcon(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#991b1b');
+        grad.addColorStop(1, '#b45309');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Gold border ring
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = Math.max(4, size * 0.04);
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size * 0.42, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Center heart & monogram
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `bold ${Math.round(size * 0.34)}px sans-serif`;
+        ctx.fillText('💍', size / 2, size * 0.44);
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = `bold ${Math.round(size * 0.14)}px sans-serif`;
+        ctx.fillText('ታ & ሜ', size / 2, size * 0.75);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      const icon192 = makePngIcon(192);
+      const icon512 = makePngIcon(512);
+      document.getElementById('appleIcon').href = icon192;
+
+      // 2. Attach dynamic Web App Manifest with valid HTTP/HTTPS start_url
+      const pageUrl = window.location.href.split('#')[0];
+      const manifestObj = {
+        name: 'የታምራት እና የሜሮን የሰርግ ዝግጅት',
+        short_name: 'ታምራት & ሜሮን',
+        description: 'የታምራት እና የሜሮን የሰርግ ዝግጅት የወጪና የዕቃ መከታተያ',
+        start_url: pageUrl,
+        scope: pageUrl.substring(0, pageUrl.lastIndexOf('/') + 1),
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#fffaf7',
+        theme_color: '#991b1b',
+        icons: [
+          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      document.getElementById('pwaManifest').href = URL.createObjectURL(manifestBlob);
+
+      // 3. Register lightweight inline Service Worker over HTTPS so Chrome enables full Install
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    })();
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) {
+        showToast('ከላይ በቀኝ ⋮ ነክተህ "Add to Home screen" በል');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const result = await deferredInstallPrompt.userChoice;
+      if (result && result.outcome === 'accepted') {
+        document.getElementById('installAppBtn').classList.add('hidden');
+        showToast('✓ አፑ በስልክህ ላይ እየተጫነ ነው!');
+      }
+      deferredInstallPrompt = null;
+    }
+
+    /* ============================================================
+       MAIN WEDDING TRACKER LOGIC
+       ============================================================ */
     const CATEGORIES = [
       { id: 'all', label: 'ሁሉም (All)' },
       { id: 'serg', label: '1. የሰርግ ልብስ' },
@@ -336,50 +465,60 @@
     ];
 
     const INITIAL_ITEMS = [
-      { id: 1, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የቁርባን ቀን ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 2, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የቁርባን ቀን ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 3, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የመልስ ቀን ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 4, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የመልስ ቀን ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 1, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የቁርባን ቀን ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 2, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የቁርባን ቀን ጫማ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 3, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የመልስ ቀን ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 4, cat: 'serg', sub: 'የሰርግ ልብስ', name: 'የመልስ ቀን ጫማ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
 
-      { id: 5, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእናት ልብስ (1ኛ)', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 6, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእናት ልብስ (2ኛ)', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 7, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእህት ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 8, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የአያት ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 5, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእናት ልብስ (1ኛ)', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 6, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእናት ልብስ (2ኛ)', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 7, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የእህት ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 8, cat: 'xilosh', sub: 'ለቤተሰብ', name: 'የአያት ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
 
-      { id: 9, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የእራት ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 10, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የእራት ልብስ ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 11, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ጃኬት', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 12, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ሸሚዝ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 13, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ቲሸርት', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 14, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ጉርድ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 15, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የዝነጣ ልብስ ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 16, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የሌሊት ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 17, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የሌሊት ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 18, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የፀሐይ ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 19, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የፀሐይ ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 20, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የብርድ ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 21, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የብርድ ጫማ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 9, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የእራት ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 10, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የእራት ልብስ ጫማ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 11, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ጃኬት', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 12, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ሸሚዝ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 13, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ቲሸርት', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 14, cat: 'xilosh', sub: 'የዝነጣ ልብስ', name: 'ጉርድ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 15, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የዝነጣ ልብስ ጫማ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 16, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የሌሊት ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 17, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የሌሊት ጫማ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 18, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የፀሐይ ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 19, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የፀሐይ ጫማ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 20, cat: 'xilosh', sub: 'የጌጥ ልብስ', name: 'የብርድ ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 21, cat: 'xilosh', sub: 'የጌጥ ልብስ ጫማ', name: 'የብርድ ጫማ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
 
-      { id: 22, cat: 'werk', sub: 'ወርቅ', name: 'የጣት ወርቅ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 23, cat: 'werk', sub: 'ወርቅ', name: 'የጆሮ ወርቅ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 24, cat: 'werk', sub: 'ወርቅ', name: 'የአንገት ወርቅ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 22, cat: 'werk', sub: 'ወርቅ', name: 'የጣት ወርቅ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 23, cat: 'werk', sub: 'ወርቅ', name: 'የጆሮ ወርቅ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 24, cat: 'werk', sub: 'ወርቅ', name: 'የአንገት ወርቅ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
 
-      { id: 25, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፊት ቅባት', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 26, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፀጉር ሎሽን', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 27, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፀጉር ቅባት', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 28, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ሳሙና', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 29, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ሽቶ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 30, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ማበጠሪያ', price: '', deadline: '', bought: false, alarmTriggered: false },
+      { id: 25, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፊት ቅባት', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 26, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፀጉር ሎሽን', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 27, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'የፀጉር ቅባት', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 28, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ሳሙና', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 29, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ሽቶ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 30, cat: 'cosmetics', sub: 'ኮስሞቲክስ', name: 'ማበጠሪያ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
 
-      { id: 31, cat: 'wust', sub: 'የውስጥ ልብስና ካልሲ', name: 'የውስጥ ልብስ', price: '', deadline: '', bought: false, alarmTriggered: false },
-      { id: 32, cat: 'wust', sub: 'የውስጥ ልብስና ካልሲ', name: 'ካልሲ', price: '', deadline: '', bought: false, alarmTriggered: false }
+      { id: 31, cat: 'wust', sub: 'የውስጥ ልብስና ካልሲ', name: 'የውስጥ ልብስ', price: '', deadline: '', status: 'unbought', alarmTriggered: false },
+      { id: 32, cat: 'wust', sub: 'የውስጥ ልብስና ካልሲ', name: 'ካልሲ', price: '', deadline: '', status: 'unbought', alarmTriggered: false }
     ];
 
-    const STORAGE_KEY = 'tamirat_meron_wedding_tracker_v1';
-    let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || INITIAL_ITEMS;
+    const STORAGE_KEY = 'tamirat_meron_wedding_tracker_v2_status';
+    let rawItems = JSON.parse(localStorage.getItem(STORAGE_KEY)) || INITIAL_ITEMS;
+    let items = rawItems.map(i => ({
+      ...i,
+      status: i.status ? i.status : (i.bought ? 'bought' : 'unbought')
+    }));
     let activeCat = 'all';
     let activeAlarmItemId = null;
     let alarmInterval = null;
+
+    function getStatusLabel(st) {
+      if (st === 'ordered') return 'የታዘዘ';
+      if (st === 'bought') return 'የተገዛ';
+      return 'ያልተገዛ';
+    }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -434,7 +573,7 @@
     function checkDeadlines() {
       const now = new Date();
       for (let item of items) {
-        if (!item.bought && item.deadline && !item.alarmTriggered) {
+        if (item.status !== 'bought' && item.deadline && !item.alarmTriggered) {
           const d = new Date(item.deadline);
           if (now >= d) {
             item.alarmTriggered = true;
@@ -449,7 +588,7 @@
 
     function triggerAlarmPopup(item) {
       activeAlarmItemId = item.id;
-      document.getElementById('alarmItemName').textContent = item.name;
+      document.getElementById('alarmItemName').textContent = `${item.name} (${getStatusLabel(item.status)})`;
       const popup = document.getElementById('alarmPopup');
       popup.classList.remove('hidden');
       popup.classList.add('flex');
@@ -468,7 +607,7 @@
 
     function markAlarmItemBought() {
       if (activeAlarmItemId !== null) {
-        toggleBought(activeAlarmItemId);
+        setStatus(activeAlarmItemId, 'bought');
       }
       dismissAlarm();
     }
@@ -498,13 +637,14 @@
       renderLists();
     }
 
-    function toggleBought(id) {
+    function setStatus(id, newStatus) {
       const item = items.find(i => i.id === id);
       if (!item) return;
-      item.bought = !item.bought;
+      item.status = newStatus;
+      if (newStatus === 'bought') item.alarmTriggered = true;
       saveState();
       renderLists();
-      showToast(item.bought ? `✓ "${item.name}" ተገዝቷል ተብሏል` : `↩ "${item.name}" ወደ ያልተገዙ ተመልሷል`);
+      showToast(`"${item.name}" → ${getStatusLabel(newStatus)}`);
     }
 
     function updatePrice(id, val) {
@@ -524,15 +664,15 @@
       showToast('⏰ የግዢ ቀነ-ገደብ ተመዝግቧል');
     }
 
-    function moveItem(id, direction) {
-      const filteredUnbought = items.filter(i => !i.bought && (activeCat === 'all' || i.cat === activeCat));
-      const pos = filteredUnbought.findIndex(i => i.id === id);
+    function moveItemInStatus(id, statusGroup, direction) {
+      const groupItems = items.filter(i => i.status === statusGroup && (activeCat === 'all' || i.cat === activeCat));
+      const pos = groupItems.findIndex(i => i.id === id);
       if (pos === -1) return;
       const targetPos = pos + direction;
-      if (targetPos < 0 || targetPos >= filteredUnbought.length) return;
+      if (targetPos < 0 || targetPos >= groupItems.length) return;
 
-      const itemA = filteredUnbought[pos];
-      const itemB = filteredUnbought[targetPos];
+      const itemA = groupItems[pos];
+      const itemB = groupItems[targetPos];
       const idxA = items.findIndex(i => i.id === itemA.id);
       const idxB = items.findIndex(i => i.id === itemB.id);
 
@@ -542,7 +682,7 @@
     }
 
     function isOverdue(item) {
-      if (item.bought || !item.deadline) return false;
+      if (item.status === 'bought' || !item.deadline) return false;
       return new Date() >= new Date(item.deadline);
     }
 
@@ -552,70 +692,97 @@
       return d.toLocaleString('en-GB', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
 
+    function statusSelectorHtml(item) {
+      const base = 'px-2 py-1 rounded-lg text-[11px] font-extrabold border transition active:scale-95';
+      const orderedCls = item.status === 'ordered'
+        ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-sm'
+        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50';
+      const unboughtCls = item.status === 'unbought'
+        ? 'bg-red-600 text-white border-red-700 shadow-sm'
+        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-red-50';
+      const boughtCls = item.status === 'bought'
+        ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-emerald-50';
+
+      return `
+        <div class="inline-flex gap-1 flex-wrap">
+          <button onclick="setStatus(${item.id}, 'ordered')" class="${base} ${orderedCls}">🧵 የታዘዘ</button>
+          <button onclick="setStatus(${item.id}, 'unbought')" class="${base} ${unboughtCls}">⏳ ያልተገዛ</button>
+          <button onclick="setStatus(${item.id}, 'bought')" class="${base} ${boughtCls}">✓ የተገዛ</button>
+        </div>
+      `;
+    }
+
+    function renderActiveCard(item, idx, statusGroup, badgeColor) {
+      const overdue = isOverdue(item);
+      return `
+        <div class="bg-white rounded-xl p-3 border ${overdue ? 'border-red-500 bg-red-50/40' : 'border-slate-200'} shadow-sm transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="${badgeColor} text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">${idx + 1}ኛ</span>
+                <span class="font-extrabold text-sm text-slate-900">${item.name}</span>
+                ${overdue ? '<span class="bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">⚠️ ጊዜው አልፏል</span>' : ''}
+              </div>
+              <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+                <span class="text-[11px] text-slate-500">${item.sub}</span>
+                <a href="${getGooglePriceUrl(item.name)}" target="_blank" rel="noopener noreferrer"
+                  class="text-[10px] font-bold text-blue-600 hover:text-blue-800 underline">
+                  🔍 ዋጋ ኦንላይን ጠይቅ
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="moveItemInStatus(${item.id}, '${statusGroup}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">▲</button>
+              <button onclick="moveItemInStatus(${item.id}, '${statusGroup}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">▼</button>
+            </div>
+          </div>
+
+          <div class="mt-2 pt-2 border-t border-slate-100">
+            ${statusSelectorHtml(item)}
+          </div>
+
+          <div class="mt-2 pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ዋጋ (በብር)</label>
+              <input type="number" inputmode="numeric" value="${item.price}" placeholder="0 ብር"
+                oninput="updatePrice(${item.id}, this.value)"
+                class="w-full bg-slate-50 border border-slate-200 focus:border-red-600 focus:bg-white rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold ${overdue ? 'text-red-600' : 'text-slate-500'} mb-0.5">⏰ እስከ መቼ ይገዛ?</label>
+              <input type="datetime-local" value="${item.deadline}"
+                onchange="updateDeadline(${item.id}, this.value)"
+                class="w-full bg-slate-50 border ${overdue ? 'border-red-400 text-red-700' : 'border-slate-200 text-slate-700'} rounded-lg px-1.5 py-1.5 text-[11px] font-medium outline-none" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderLists() {
       const filtered = activeCat === 'all' ? items : items.filter(i => i.cat === activeCat);
-      const unbought = filtered.filter(i => !i.bought);
-      const bought = filtered.filter(i => i.bought);
+      const ordered = filtered.filter(i => i.status === 'ordered');
+      const unbought = filtered.filter(i => i.status === 'unbought');
+      const bought = filtered.filter(i => i.status === 'bought');
 
-      document.getElementById('remainingCountBadge').textContent = `${unbought.length} ቀርቷል`;
+      document.getElementById('orderedCountBadge').textContent = `${ordered.length} ታዟል`;
+      document.getElementById('unboughtCountBadge').textContent = `${unbought.length} ቀርቷል`;
       document.getElementById('boughtCountBadge').textContent = `${bought.length} ተገዝቷል`;
+
+      const orderedContainer = document.getElementById('orderedList');
+      if (ordered.length === 0) {
+        orderedContainer.innerHTML = `<div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-900/75">በትዕዛዝ ላይ ያለ ዕቃ የለም። አንድን ዕቃ <strong>«🧵 የታዘዘ»</strong> ስትል እዚህ ይመጣል።</div>`;
+      } else {
+        orderedContainer.innerHTML = ordered.map((item, idx) => renderActiveCard(item, idx, 'ordered', 'bg-amber-600')).join('');
+      }
 
       const unboughtContainer = document.getElementById('unboughtList');
       if (unbought.length === 0) {
-        unboughtContainer.innerHTML = `
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-center text-emerald-800 text-sm font-bold">
-            🎉 በዚህ ምድብ ውስጥ ያሉ ሁሉም ዕቃዎች ተገዝተው ተጠናቀዋል!
-          </div>`;
+        unboughtContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-500">ያልተገዛ ዕቃ የለም።</div>`;
       } else {
-        unboughtContainer.innerHTML = unbought.map((item, idx) => {
-          const overdue = isOverdue(item);
-          return `
-            <div class="bg-white rounded-xl p-3 border ${overdue ? 'border-red-500 bg-red-50/40' : 'border-slate-200'} shadow-sm transition">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-start gap-2.5">
-                  <button onclick="toggleBought(${item.id})" title="ራይት አድርግ"
-                    class="mt-0.5 w-7 h-7 rounded-lg border-2 ${overdue ? 'border-red-600' : 'border-slate-300'} hover:border-emerald-600 flex items-center justify-center text-transparent hover:text-emerald-600 transition shrink-0">
-                    ✓
-                  </button>
-                  <div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="bg-red-700 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">${idx + 1}ኛ</span>
-                      <span class="font-extrabold text-sm text-slate-900">${item.name}</span>
-                      ${overdue ? '<span class="bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">⚠️ ጊዜው አልፏል</span>' : ''}
-                    </div>
-                    <div class="flex items-center gap-2 mt-0.5">
-                      <span class="text-[11px] text-slate-500">${item.sub}</span>
-                      <a href="${getGooglePriceUrl(item.name)}" target="_blank" rel="noopener noreferrer"
-                        class="text-[10px] font-bold text-blue-600 hover:text-blue-800 underline">
-                        🔍 ዋጋ ኦንላይን ጠይቅ
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="moveItem(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">▲</button>
-                  <button onclick="moveItem(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">▼</button>
-                </div>
-              </div>
-
-              <div class="mt-2.5 pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ዋጋ (በብር)</label>
-                  <input type="number" inputmode="numeric" value="${item.price}" placeholder="0 ብር"
-                    oninput="updatePrice(${item.id}, this.value)"
-                    class="w-full bg-slate-50 border border-slate-200 focus:border-red-600 focus:bg-white rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-800 outline-none" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold ${overdue ? 'text-red-600' : 'text-slate-500'} mb-0.5">⏰ እስከ መቼ ይገዛ?</label>
-                  <input type="datetime-local" value="${item.deadline}"
-                    onchange="updateDeadline(${item.id}, this.value)"
-                    class="w-full bg-slate-50 border ${overdue ? 'border-red-400 text-red-700' : 'border-slate-200 text-slate-700'} rounded-lg px-1.5 py-1.5 text-[11px] font-medium outline-none" />
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
+        unboughtContainer.innerHTML = unbought.map((item, idx) => renderActiveCard(item, idx, 'unbought', 'bg-red-700')).join('');
       }
 
       const boughtContainer = document.getElementById('boughtList');
@@ -623,22 +790,19 @@
         boughtContainer.innerHTML = `<p class="text-xs text-slate-400 px-1">ገና የተገዛ ዕቃ የለም።</p>`;
       } else {
         boughtContainer.innerHTML = bought.map(item => `
-          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <button onclick="toggleBought(${item.id})"
-                class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">
-                ✓
-              </button>
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <div>
-                <div class="font-bold text-sm text-slate-600 line-through">${item.name}</div>
+                <div class="font-bold text-sm text-slate-700 line-through">${item.name}</div>
                 <div class="text-[11px] text-emerald-700 font-semibold">
                   ${item.price ? Number(item.price).toLocaleString() + ' ብር' : 'ዋጋ አልተሞላም'}
                 </div>
               </div>
+              <input type="number" inputmode="numeric" value="${item.price}" placeholder="ብር"
+                oninput="updatePrice(${item.id}, this.value)"
+                class="w-24 bg-white border border-emerald-200 rounded-lg px-2 py-1 text-xs font-bold text-right" />
             </div>
-            <input type="number" inputmode="numeric" value="${item.price}" placeholder="ብር"
-              oninput="updatePrice(${item.id}, this.value)"
-              class="w-24 bg-white border border-emerald-200 rounded-lg px-2 py-1 text-xs font-bold text-right" />
+            <div>${statusSelectorHtml(item)}</div>
           </div>
         `).join('');
       }
@@ -648,11 +812,14 @@
 
     function updateStatsAndWarning() {
       const totalCount = items.length;
-      const boughtCount = items.filter(i => i.bought).length;
+      const orderedCount = items.filter(i => i.status === 'ordered').length;
+      const unboughtCount = items.filter(i => i.status === 'unbought').length;
+      const boughtCount = items.filter(i => i.status === 'bought').length;
       const pct = totalCount ? Math.round((boughtCount / totalCount) * 100) : 0;
 
       document.getElementById('progressBar').style.width = pct + '%';
-      document.getElementById('progressText').textContent = `${boughtCount} / ${totalCount} ተገዝቷል (${pct}%)`;
+      document.getElementById('progressText').textContent = `የተገዛ: ${boughtCount}/${totalCount} (${pct}%)`;
+      document.getElementById('orderedSummaryText').textContent = `የታዘዘ: ${orderedCount} | ያልተገዛ: ${unboughtCount}`;
 
       const grandTotal = items.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
       document.getElementById('quickTotalText').textContent = `ጠቅላላ: ${grandTotal.toLocaleString()} ብር`;
@@ -674,20 +841,23 @@
 
     function openTotalCostModal() {
       const grandTotal = items.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
-      const boughtTotal = items.filter(i => i.bought).reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+      const boughtTotal = items.filter(i => i.status === 'bought').reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+      const orderedTotal = items.filter(i => i.status === 'ordered').reduce((sum, i) => sum + (Number(i.price) || 0), 0);
       const remainingTotal = grandTotal - boughtTotal;
 
       const catSummaryHtml = CATEGORIES.filter(c => c.id !== 'all').map(cat => {
         const catItems = items.filter(i => i.cat === cat.id);
         const catSum = catItems.reduce((s, i) => s + (Number(i.price) || 0), 0);
-        const rows = catItems.map(i => `
-          <div class="flex justify-between text-xs py-1 border-b border-slate-100 last:border-0">
-            <span class="${i.bought ? 'text-emerald-700 font-medium' : 'text-slate-700'}">
-              ${i.bought ? '✓' : '•'} ${i.name}
-            </span>
-            <span class="font-bold">${i.price ? Number(i.price).toLocaleString() + ' ብር' : '-'}</span>
-          </div>
-        `).join('');
+        const rows = catItems.map(i => {
+          const icon = i.status === 'bought' ? '✓' : (i.status === 'ordered' ? '🧵' : '•');
+          const cls = i.status === 'bought' ? 'text-emerald-700 font-medium' : (i.status === 'ordered' ? 'text-amber-800 font-semibold' : 'text-slate-700');
+          return `
+            <div class="flex justify-between text-xs py-1 border-b border-slate-100 last:border-0">
+              <span class="${cls}">${icon} ${i.name} (${getStatusLabel(i.status)})</span>
+              <span class="font-bold">${i.price ? Number(i.price).toLocaleString() + ' ብር' : '-'}</span>
+            </div>
+          `;
+        }).join('');
 
         return `
           <div class="border border-slate-200 rounded-xl p-3">
@@ -704,14 +874,18 @@
         <div class="bg-gradient-to-r from-red-800 to-amber-700 text-white rounded-2xl p-4 text-center shadow">
           <div class="text-xs uppercase tracking-wider text-amber-200 font-bold">አጠቃላይ ቶታል ኮስት (Grand Total)</div>
           <div class="text-3xl font-extrabold mt-1">${grandTotal.toLocaleString()} ብር</div>
-          <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/20 text-xs">
+          <div class="grid grid-cols-3 gap-1.5 mt-3 pt-3 border-t border-white/20 text-[11px]">
             <div>
-              <span class="text-emerald-200 block">የተከፈለ (የተገዛ)</span>
-              <span class="font-extrabold text-sm">${boughtTotal.toLocaleString()} ብር</span>
+              <span class="text-emerald-200 block">የተገዛ</span>
+              <span class="font-extrabold text-xs">${boughtTotal.toLocaleString()} ብር</span>
             </div>
             <div>
-              <span class="text-amber-200 block">የቀረ ወጪ</span>
-              <span class="font-extrabold text-sm">${remainingTotal.toLocaleString()} ብር</span>
+              <span class="text-amber-200 block">የታዘዘ</span>
+              <span class="font-extrabold text-xs">${orderedTotal.toLocaleString()} ብር</span>
+            </div>
+            <div>
+              <span class="text-rose-200 block">ያልተከፈለ</span>
+              <span class="font-extrabold text-xs">${remainingTotal.toLocaleString()} ብር</span>
             </div>
           </div>
         </div>
@@ -725,19 +899,19 @@
 
     function openOverdueModal() {
       const overdueItems = items.filter(i => isOverdue(i));
-      const allUnbought = items.filter(i => !i.bought);
+      const pendingItems = items.filter(i => i.status !== 'bought');
 
       let html = '';
       if (overdueItems.length > 0) {
         html += `<div class="text-xs font-extrabold text-red-700 uppercase">🚨 ቀነ-ገደባቸው ያለፈባቸው (${overdueItems.length})</div>`;
         html += overdueItems.map(i => `
-          <div class="bg-red-50 border border-red-300 rounded-xl p-3 flex justify-between items-center">
+          <div class="bg-red-50 border border-red-300 rounded-xl p-3 flex justify-between items-center gap-2">
             <div>
-              <div class="font-extrabold text-sm text-red-900">${i.name}</div>
+              <div class="font-extrabold text-sm text-red-900">${i.name} <span class="text-xs font-semibold">[${getStatusLabel(i.status)}]</span></div>
               <div class="text-xs text-red-700">ቀነ-ገደብ: ${formatDeadlineLabel(i.deadline)}</div>
             </div>
-            <button onclick="toggleBought(${i.id}); openOverdueModal();" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
-              ✓ ገዝቻለሁ
+            <button onclick="setStatus(${i.id}, 'bought'); openOverdueModal();" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">
+              ✓ ተገዝቷል
             </button>
           </div>
         `).join('');
@@ -747,10 +921,10 @@
         </div>`;
       }
 
-      html += `<div class="text-xs font-extrabold text-slate-600 uppercase pt-2">ገና ያልተገዙ ሁሉም ዕቃዎች (${allUnbought.length})</div>`;
-      html += allUnbought.map((i, idx) => `
+      html += `<div class="text-xs font-extrabold text-slate-600 uppercase pt-2">ገና ያልተገዙ / በትዕዛዝ ላይ ያሉ (${pendingItems.length})</div>`;
+      html += pendingItems.map((i, idx) => `
         <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex justify-between items-center text-xs">
-          <span class="font-bold">${idx + 1}ኛ. ${i.name}</span>
+          <span class="font-bold">${idx + 1}ኛ. ${i.name} — <span class="text-amber-800">${getStatusLabel(i.status)}</span></span>
           <span class="text-slate-500">${i.deadline ? formatDeadlineLabel(i.deadline) : 'ቀን አልተሞላም'}</span>
         </div>
       `).join('');
@@ -777,6 +951,7 @@
       const cat = document.getElementById('newItemCat').value;
       const sub = document.getElementById('newItemSub').value.trim() || 'ተጨማሪ ዕቃ';
       const name = document.getElementById('newItemName').value.trim();
+      const status = document.getElementById('newItemStatus').value;
       const price = document.getElementById('newItemPrice').value;
       const deadline = document.getElementById('newItemDeadline').value;
 
@@ -792,7 +967,7 @@
         name,
         price,
         deadline,
-        bought: false,
+        status,
         alarmTriggered: false
       });
 
@@ -806,27 +981,39 @@
     }
 
     function copyRemainingList() {
-      const unbought = items.filter(i => !i.bought);
-      if (unbought.length === 0) {
+      const ordered = items.filter(i => i.status === 'ordered');
+      const unbought = items.filter(i => i.status === 'unbought');
+      if (ordered.length === 0 && unbought.length === 0) {
         showToast('ሁሉም ዕቃዎች ተገዝተዋል!');
         return;
       }
-      const lines = ['📋 ያልተገዙ የታምራት እና የሜሮን የሰርግ ዕቃዎች:', ''];
-      unbought.forEach((item, idx) => {
-        const p = item.price ? ` - ${Number(item.price).toLocaleString()} ብር` : '';
-        lines.push(`${idx + 1}ኛ. ${item.name}${p}`);
-      });
+      const lines = ['📋 የታምራት እና የሜሮን የሰርግ ዕቃዎች ሁኔታ:', ''];
+      if (ordered.length > 0) {
+        lines.push('🧵 የታዘዙ፦');
+        ordered.forEach((item, idx) => {
+          const p = item.price ? ` - ${Number(item.price).toLocaleString()} ብር` : '';
+          lines.push(`  ${idx + 1}ኛ. ${item.name}${p}`);
+        });
+        lines.push('');
+      }
+      if (unbought.length > 0) {
+        lines.push('⏳ ያልተገዙ፦');
+        unbought.forEach((item, idx) => {
+          const p = item.price ? ` - ${Number(item.price).toLocaleString()} ብር` : '';
+          lines.push(`  ${idx + 1}ኛ. ${item.name}${p}`);
+        });
+      }
       navigator.clipboard.writeText(lines.join('\n'));
-      showToast('📋 የቀሩት ዝርዝር ኮፒ ተደርጓል!');
+      showToast('📋 ዝርዝሩ ኮፒ ተደርጓል!');
     }
 
     function copyFullCostReport() {
       const grandTotal = items.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
       const lines = ['💰 የታምራት እና የሜሮን የሰርግ ጠቅላላ ወጪ (Total Cost)', '========================'];
       items.forEach((item, idx) => {
-        const status = item.bought ? '[✓]' : '[ ]';
+        const st = `[${getStatusLabel(item.status)}]`;
         const p = item.price ? `${Number(item.price).toLocaleString()} ብር` : '0 ብር';
-        lines.push(`${idx + 1}. ${status} ${item.name}: ${p}`);
+        lines.push(`${idx + 1}. ${st} ${item.name}: ${p}`);
       });
       lines.push('========================');
       lines.push(`ጠቅላላ ድምር (Total Cost): ${grandTotal.toLocaleString()} ብር`);
